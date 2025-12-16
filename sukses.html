@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Top Up Berhasil</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+  font-family:Arial;
+  background:#f5f7fb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  text-align:left;
+  box-shadow:0 8px 24px rgba(0,0,0,.1);
+  width:340px;
+  
+}
+.success{
+  font-size:40px;
+}
+button{
+  margin-top:20px;
+  padding:10px 16px;
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>⏳ Pesanan Diproses</h2>
+
+  <div class="loader"></div>
+
+  <div class="status" id="status">Memulai proses...</div>
+
+  <hr>
+
+  <p><strong>ID Game:</strong> <span id="oid"></span></p>
+  <p><strong>Server:</strong> <span id="oserver"></span></p>
+  <p><strong>Diamond:</strong> <span id="odiamond"></span></p>
+  <p><strong>Pembayaran:</strong> <span id="opayment"></span></p>
+</div>
+
+<script>
+// AMBIL DATA DARI CHECKOUT
+document.getElementById("sid").innerText = localStorage.getItem("userid");
+document.getElementById("sserver").innerText = localStorage.getItem("server");
+document.getElementById("sdiamond").innerText = localStorage.getItem("diamond");
+document.getElementById("spayment").innerText = localStorage.getItem("payment");
+
+// SIMULASI PROSES
+let step = 0;
+const statusText = [
+  "🔍 Memvalidasi ID Game",
+  "💳 Mengecek Pembayaran",
+  "🎮 Mengirim Diamond"
+];
+
+function updateStatus(){
+  document.getElementById("status").innerText = statusText[step];
+  step++;
+
+  if(step === statusText.length){
+    setTimeout(()=>{
+      const hasil = Math.random() < 0.7 ? "sukses" : "gagal";
+      if(hasil === "sukses"){
+        window.location.href = "sukses.html";
+      }else{
+        window.location.href = "gagal.html";
+      }
+    },1200);
+  }
+}
+
+setInterval(updateStatus, 1500);
+</script>
+
+<a href="riwayat.html" class="btn-riwayat"> 🗒 Riwayat </a>
+
+
+</body>
+</html>

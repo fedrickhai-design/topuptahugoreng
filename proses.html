@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Memproses Pesanan</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+  font-family:Arial;
+  background:#f5f7fb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  text-align:left;
+  box-shadow:0 8px 24px rgba(0,0,0,.1);
+  width:320px;
+}
+.status{
+  margin-top:16px;
+  font-weight:bold;
+  color:#2563eb;
+}
+.loader{
+  margin:20px auto;
+  width:40px;
+  height:40px;
+  border:4px solid #ddd;
+  border-top:4px solid #2563eb;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+</style>
+
+<script>
+let step = 0;
+const statusText = [
+  '🔍 Memvalidasi ID Game',
+  '💳 Mengecek Pembayaran',
+  '🎮 Mengirim Diamond',
+  '✅ Selesai'
+];
+
+
+
+function updateStatus(){
+  document.getElementById('status').innerText = statusText[step];
+  step++;
+  if(step === statusText.length){
+    setTimeout(()=>{
+      window.location.href='sukses.html';
+    },1000);
+  }
+}
+
+setInterval(updateStatus, 1500);
+</script>
+<script>
+// ===== SIMPAN RIWAYAT TRANSAKSI =====
+
+// ambil riwayat lama (kalau belum ada, buat array kosong)
+let riwayat = JSON.parse(localStorage.getItem("riwayat")) || [];
+
+// data transaksi baru
+let transaksi = {
+  game: localStorage.getItem("game"),
+  userid: localStorage.getItem("userid"),
+  server: localStorage.getItem("server"),
+  diamond: localStorage.getItem("diamond"),
+  payment: localStorage.getItem("payment"),
+  status: "Sukses",
+  waktu: new Date().toLocaleString()
+};
+
+// masukin ke array
+riwayat.push(transaksi);
+
+// simpan kembali
+localStorage.setItem("riwayat", JSON.stringify(riwayat));
+</script>
+
+<script>
+document.getElementById("oid").innerText = localStorage.getItem("userid");
+document.getElementById("oserver").innerText = localStorage.getItem("server");
+document.getElementById("odiamond").innerText = localStorage.getItem("diamond");
+document.getElementById("opayment").innerText = localStorage.getItem("payment");
+</script>
+
+
+</head>
+<body>
+
+<div class="box">
+  <h2>⏳ Pesanan Diproses</h2>
+  <div class="loader"></div>
+  <div class="status" id="status">Memulai proses...</div>
+  <p><strong>ID:</strong> <span id="oid"></span></p>
+<p><strong>Server:</strong> <span id="oserver"></span></p>
+<p><strong>Diamond:</strong> <span id="odiamond"></span></p>
+<p><strong>Pembayaran:</strong> <span id="opayment"></span></p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Checkout ML | Top Up Tahu Goreng</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+  font-family:Arial;
+  background:#f5f7fb;
+}
+.box{
+  max-width:500px;
+  margin:40px auto;
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.1);
+}
+h2{text-align:center;margin-bottom:20px;}
+label{font-weight:bold;}
+input,select{
+  width:100%;
+  padding:10px;
+  margin:8px 0 16px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+button{
+  width:100%;
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#1d4ed8;}
+a{display:block;text-align:center;margin-top:16px;color:#2563eb;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Top Up Mobile Legends</h2>
+
+<form onsubmit="simpanData()">
+  <label>ID Game</label>
+  <input type="text" id="userid" required>
+
+  <label>Server</label>
+  <input type="text" id="server" required>
+
+  <label>Pilih Diamond</label>
+  <select id="diamond">
+    <option>59 Diamonds</option>
+    <option>113 Diamonds</option>
+    <option>201 Diamonds</option>
+    <option>2010 Diamonds</option>
+  </select>
+
+  <label>Metode Pembayaran</label>
+  <select id="payment">
+    <option>DANA</option>
+    <option>OVO</option>
+    <option>GoPay</option>
+    <option>Transfer Bank</option>
+  </select>
+
+  <button type="submit">Bayar Sekarang</button>
+</form>
+
+
+<a href="ml.html">← Kembali ke ML</a>
+</div>
+
+<script>
+function simpanData(){
+  localStorage.setItem("userid", document.getElementById("userid").value);
+  localStorage.setItem("server", document.getElementById("server").value);
+  localStorage.setItem("diamond", document.getElementById("diamond").value);
+  localStorage.setItem("payment", document.getElementById("payment").value);
+
+  window.location.href = "proses.html";
+  event.preventDefault();
+}
+</script>
+
+</body>
+</html>

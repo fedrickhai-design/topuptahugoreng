@@ -1,0 +1,105 @@
+/* RESET */
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:#e5e7eb;
+}
+
+/* BOX UTAMA */
+.box{
+  max-width:420px;
+  margin:60px auto;
+  background:#020617;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+h1,h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+/* FORM */
+label{
+  font-size:14px;
+}
+
+input, select, button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:1px solid #1e293b;
+  background:#020617;
+  color:white;
+}
+
+button{
+  background:#2563eb;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+/* STATUS */
+.status{
+  text-align:center;
+  margin-top:15px;
+}
+
+/* RIWAYAT */
+.riwayat-item{
+  border:1px solid #1e293b;
+  padding:15px;
+  border-radius:12px;
+  margin:15px 0;
+  background:#020617;
+}
+
+.success{
+  color:#22c55e;
+  font-weight:bold;
+}
+
+/* BUTTON LINK */
+.btn{
+  display:block;
+  text-align:center;
+  background:#2563eb;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  text-decoration:none;
+  margin-top:15px;
+}
+
+/* TOMBOL RIWAYAT */
+.btn-riwayat{
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #2563eb;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.btn-riwayat:hover{
+  background: #1d4ed8;
+}
